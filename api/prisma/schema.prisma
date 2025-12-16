@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Category {
+  id            Int       @id @default(autoincrement())
+  name          String    @unique
+  subcategories String[]  @default([])
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  products      Product[]
+}
+
+model Product {
+  id           Int       @id @default(autoincrement())
+  name         String
+  description  String?
+  ingredients  String?
+  howToEat     String?
+  image        String?
+  categoryId   Int
+  subcategory  String?
+  category     Category  @relation(fields: [categoryId], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model ContactConfig {
+  id               Int      @id @default(1)
+  heroTitle        String?
+  heroDescription  String?
+  showDistributor  Boolean  @default(false)
+  offices          Json?
+  updatedAt        DateTime @updatedAt
+}

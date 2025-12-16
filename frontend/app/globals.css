@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Title-Regular';
+    src: url('/fonts/title-regular.f7f2da3f7d1f78b3f788.woff2') format('woff2');
+}
+
+.title-regular {
+    font-family: 'Title-Regular', sans-serif;
+}
+
+@font-face {
+    font-family: 'Peach-Regular';
+    src: url('/fonts/peach.otf') format('opentype');
+}
+
+.peach-regular {
+    font-family: 'Peach-Regular', sans-serif;
+}
+
+@font-face {
+    font-family: 'Magilio-Regular';
+    src: url('/fonts/MagilioRegular-Yzv2O.ttf') format('truetype');
+}
+
+.magilio-regular {
+    font-family: 'Magilio-Regular', sans-serif;
+}
+
+@font-face {
+    font-family: 'Rise-Of-Kingdom';
+    src: url('/fonts/Rise of Kingdom.ttf') format('truetype');
+}
+
+.magilio-bold {
+    font-family: 'Magilio-Bold', sans-serif;
+}
+
+.rise-of-kingdom {
+    font-family: 'Rise-Of-Kingdom', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px; /* Account for fixed navbar */
+  }
+
+  /* Argeta-style smooth scrolling - CSS solution */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: #000000;
+    color: #FFFFFF;
+    font-family: 'Title-Regular', sans-serif;
+    overflow-x: hidden;
+    /* Smooth scrolling enhancement */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Argeta-style smooth scrolling */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-orange-500 to-yellow-300 text-transparent bg-clip-text;
+  }
+  
+  .btn-primary {
+    @apply bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-semibold transition-all duration-300 transform hover:scale-105;
+  }
+  
+  .bg-background {
+    background-color: #000000; /* Black */
+  }
+  
+  .bg-card {
+    background-color: #1a1a1a; /* Dark gray */
+  }
+  
+  .bg-dark {
+    background-color: #333333; /* Darker gray */
+  }
+  
+  .text-primary {
+    color: #ff6b00; /* Orange */
+  }
+  
+  .text-secondary {
+    color: #ff8c00; /* Light orange */
+  }
+  
+  .text-accent {
+    color: #ffd700; /* Gold/Yellow */
+  }
+  
+  .text-text-primary {
+    color: #FFFFFF; /* White */
+  }
+  
+  .text-text-secondary {
+    color: #CCCCCC; /* Light gray */
+  }
+  
+  .text-text-accent {
+    color: #ff6b00; /* Orange */
+  }
+  
+  .animate-gradient-x {
+    background-size: 200% 100%;
+    animation: gradient-x 3s ease infinite;
+  }
+  
+  @keyframes gradient-x {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+}

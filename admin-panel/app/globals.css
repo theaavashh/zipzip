@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+    font-family: 'Title-Regular';
+    src: url('/fonts/title-regular.f7f2da3f7d1f78b3f788.woff2') format('woff2');
+}
+
+.title-regular {
+    font-family: 'Title-Regular', sans-serif;
+}
+
+@font-face {
+    font-family: 'Magilio-Regular';
+    src: url('/fonts/MagilioRegular-Yzv2O.ttf') format('truetype');
+}
+
+.magilio-regular {
+    font-family: 'Magilio-Regular', sans-serif;
+}
+
+@font-face {
+    font-family: 'Rise-Of-Kingdom';
+    src: url('/fonts/Rise of Kingdom.ttf') format('truetype');
+}
+
+.magilio-bold {
+    font-family: 'Magilio-Bold', sans-serif;
+}
+
+.rise-of-kingdom {
+    font-family: 'Rise-Of-Kingdom', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Title-Regular', sans-serif;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-orange-600 text-transparent bg-clip-text;
+  }
+}
